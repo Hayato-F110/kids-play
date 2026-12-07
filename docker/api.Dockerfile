@@ -2,7 +2,7 @@
 # ベースイメージは版とダイジェストの両方で固定する。更新は Dependabot が PR で知らせる（T-04、C-09）
 
 # uv（部品を入れる道具）。FROM の行に書くと、Dependabot が新しい版を知らせる
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 # ---- 1段目：部品を入れる（uv はここだけで使い、動かす側のイメージには入れない）----
 FROM python:3.14.10-alpine3.24@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 AS build
