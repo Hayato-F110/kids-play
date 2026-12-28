@@ -2,10 +2,10 @@
 # ベースイメージは版とダイジェストの両方で固定する。更新は Dependabot が PR で知らせる（T-04、C-09）
 
 # uv（部品を入れる道具）。FROM の行に書くと、Dependabot が新しい版を知らせる
-FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---- 1段目：部品を入れる（uv はここだけで使い、動かす側のイメージには入れない）----
-FROM python:3.14.10-alpine3.24@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67 AS build
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7 AS build
 COPY --from=uv /uv /bin/uv
 
 # 起動を速くするため .pyc を先に作る。Python 本体はベースイメージのものを使い、別にダウンロードしない
@@ -17,7 +17,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY backend/app ./app
 
 # ---- 2段目：動かす ----
-FROM python:3.14.10-alpine3.24@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+FROM python:3.14.11-alpine3.24@sha256:648478d95d4e8bc6962522ad90027fbef3ffce2cfe17f964138dfab8f2c5b6c7
 
 # 動かすときに使わない pip は消す（使わない部品を残さない）。root 以外の専用ユーザーを作る
 RUN python -m pip uninstall -y pip \
