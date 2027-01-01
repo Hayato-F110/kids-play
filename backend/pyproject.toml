@@ -25,6 +25,8 @@ package = false
 # 公開から7日以上たった版だけを使う（T-04、C-09）。一緒に入る部品にも効く。日付を進めるときは PR で見直す
 # 2026-11-23：OpenTelemetry の脆弱性の修正版（1.45.2、10/29 公開）のために 10/29 から進めた
 exclude-newer = "2026-10-30T00:00:00Z"
+# filelock（pip-audit が使う部品）の脆弱性の修正版（4.3.0 以降）のために、これだけ例外にする（2027-01-01）
+exclude-newer-package = { filelock = "2026-12-08T00:00:00Z" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

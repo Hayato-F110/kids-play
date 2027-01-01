@@ -70,6 +70,7 @@ npm run render        # 5秒の動画を out/title.mp4 に書き出す（1920×1
 - 絵はアプリの自作SVG（`frontend/assets`）をそのまま読む。色はデザイントークンと同じ値
 - ライセンス：個人は無料（従業員4人以上の会社は有料の Company License）。PC での書き出しは、ライセンスキーを設定しなければ利用状況を送らない
 - zod：Remotion が固定する 4.5.4 には、メモリを使い果たす脆弱性がある（4.6.6 で修正）。`overrides` で 4.6.7 に上げた。Remotion は版の不一致の警告を出すが、書き出しはできる。Remotion が zod を上げたら、`overrides` を外す
+- ws と semver：Remotion が固定する ws 8.23.0 と semver 7.5.3 にも、サービスを止められる脆弱性がある。同じように `overrides` で ws 8.23.4、semver 7.8.6 に上げた（2027-01-01）。Dependabot は固定された版を上げられず、更新の実行が失敗するため。Remotion が上げたら外す
 
 ## 絵コンテ
 
