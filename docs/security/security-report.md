@@ -60,6 +60,7 @@
 | 2026-10-24 | SSL Labs | AWS 版の TLS | A+ | 受け入れ：CAA レコードなし、古い端末、PQC なし（[day13-tls-zap.md](day13-tls-zap.md)） |
 | 2026-10-24 | OWASP ZAP（ベースライン） | AWS 版 | FAIL 0、WARN 1（10015） | 公開の静的なページなので見直して受け入れ |
 | 2026-10-28 | npm audit | `video/title`（Remotion） | high 1件（zod 4.5.4。依存の連鎖で10件と表示） | overrides で 4.6.7（公開から7日以上）に上げて 0件 |
+| 2027-01-01 | Dependabot alerts、npm audit | npm（ルート、`video/title`）、uv（`backend`） | ws（high 4件）、glob、semver、filelock | ws と semver は overrides、glob は rimraf の更新、filelock は `exclude-newer-package` で直った版に上げた。glob 15.0.20 と rimraf 6.1.7 は公開から7日たっていないが、脆弱性の修正なので待たない |
 
 レビュー用のサブエージェント（privacy-reviewer、design-reviewer）の指摘は、各日の PR と学習ログに記録した（例：13日目 高0・中4・低7。中はすべて対応）。
 
