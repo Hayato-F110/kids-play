@@ -1,6 +1,6 @@
 # キッズあそびランド（kids-play）
 
-4〜8歳の子ども向けミニアプリ集。Web、PWA、Androidアプリで遊べる。
+4〜8歳の子ども向けミニアプリ集。Web と PWA で遊べる。Androidアプリも学習用に作った。
 21日間の個人学習プロジェクトとして、Web開発からCI/CD、クラウド、セキュリティまでを一通り体験し、続けて最新の技術とセキュリティを試した。
 
 > 状態：完了（2026-10-08〜11-06 の21日間）。14日間の学習を 2026-10-28 に、発展の学習（スプリント3、7日間）を 2026-11-06 に完了した。新しい機能の開発はせず、今は依存関係とイメージの更新だけを行っている
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/e48b3895-02bf-483d-bb89-e8952b75ec23
 |---|---|
 | Web（GitHub Pages） | https://hayato-f110.github.io/kids-play/ |
 | PWA | 上のURLをAndroidのChromeで開き、「ホーム画面に追加」 |
-| Androidアプリ | Android Studioでビルドし、USBデバッグで実機にインストール（Google Playでは配布しない） |
+| Androidアプリ | 学習用に作った（6〜9日目）。開くたびに最新になる PWA があれば足りるので、14日目に使うのをやめた。`android/` は残していて、CI でビルドが通ることを確かめている |
 | AWS版（HTTPS） | 2026-10-24〜10-28 に公開し、学習の区切りで終了した（AWS のリソースは削除済み）。作り方は [docs/architecture.md](docs/architecture.md) と `server/` に残している |
 | ローカル（PC） | 下の「PC で動かす」 |
 
@@ -88,7 +88,7 @@ docker compose up -d --build
 ```mermaid
 flowchart LR
     subgraph device["家族の端末（Android / PC）"]
-        app["ブラウザ / PWA / Androidアプリ"]
+        app["ブラウザ / PWA"]
         idb[("IndexedDB<br>絵と声は端末の中だけ")]
         app --> idb
     end

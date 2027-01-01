@@ -27,7 +27,7 @@ Webアプリ開発（HTML/CSS/JS、FastAPI、PWA、Capacitor + Android）／Git�
 3. おえかきスタンプ：指でお絵かき、スタンプ、画像として保存
 4. わたしのえほん：描いた絵に声を録音し、紙芝居のように再生
 
-トップ画面は大きなアイコンのメニュー。遊ぶ環境はWindows PC（Chrome/Edge）、Android（ブラウザ・PWA・アプリ）、AWS版（HTTPS）。
+トップ画面は大きなアイコンのメニュー。遊ぶ環境はWindows PC（Chrome/Edge）、Android（ブラウザ・PWA）。Androidアプリは14日目に使うのをやめ、AWS版（HTTPS）は14日目に片付けた。
 
 ## プライバシーとセキュリティのルール（最重要・例外なし）
 
@@ -64,7 +64,7 @@ Webアプリ開発（HTML/CSS/JS、FastAPI、PWA、Capacitor + Android）／Git�
 - CI/CD：GitHub Actions（PRでテスト → mainでイメージをビルドしGHCRへpush → OIDC + SSM Run Command でEC2にデプロイ）
 - サーバー：AWS EC2（Ubuntu）+ Elastic IP + nginx、DuckDNS + Let's Encrypt
 - 公開：GitHub Pages（フロント）、AWS EC2（HTTPSのフロント + FastAPIデモ）
-- PWA（manifest、Service Worker）／Android：Capacitor → Android Studio → USB実機（エミュレータ不使用、Play公開なし）
+- PWA（manifest、Service Worker）／Android：Capacitor → Android Studio → USB実機（エミュレータ不使用、Play公開なし）。アプリは14日目に使うのをやめたので、実機には入れない。`android/` は残し、CI（codeql.yml）のビルドで確かめる
 - タスク管理：Jira Cloud Free（スクラム、キー KIDS）
 - **設計上の注意**：パスはすべて相対パス。ミニアプリはサーバーなしで動く
 
