@@ -1,0 +1,89 @@
+# CodeQL（コードの静的解析）。PR、main への push、週1回に動く。
+# GitHub の既定の設定（default setup）から切り替えた（2027-01-01）。既定の設定では解析の前に npm ci を動かせず、
+# Gradle が node_modules の Capacitor を見つけられないため、Java の型が分からないまま解析していた。
+# 既定の設定と同時には使えない。Settings の側は無効にしておく。
+name: CodeQL
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # 毎週木曜 5:24（UTC）。コードが変わらなくても、新しい調べ方で見つかることがある
+    - cron: "24 5 * * 4"
+
+permissions:
+  contents: read
+
+# 同じ PR に新しいコミットが来たら、古い実行は止める
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # 解析の結果を Code scanning に送る
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: actions, build-mode: none }
+          - { language: c-cpp, build-mode: none }
+          # Java だけは、実際にビルドしながら解析する
+          - { language: java-kotlin, build-mode: manual }
+          - { language: javascript-typescript, build-mode: none }
+          - { language: python, build-mode: none }
+          - { language: rust, build-mode: none }
+    steps:
+      # アクションは、タグではなくコミットIDで固定する（タグは付け替えられるため）
+      - name: リポジトリを取り出す
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js を用意する（Java のときだけ）
+        if: ${{ matrix.language == 'java-kotlin' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # CodeQL は、init のあとにコンパイルしたものを解析する。
+      # Capacitor 本体（他人のコード）は init の前にコンパイルを済ませ、自分のコードだけを対象にする
+      - name: Android の部品を用意し、先に一度コンパイルする
+        if: ${{ matrix.language == 'java-kotlin' }}
+        run: |
+          # Capacitor は Java 21 を使う。JDK は実行環境に入っているものを使う
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          # 部品のインストール時のスクリプトは動かさない（T-04）
+          npm ci --ignore-scripts
+          npx --no-install cap sync android
+          cd android
+          bash ./gradlew --no-daemon :app:compileDebugJavaWithJavac :app:compileDebugUnitTestJavaWithJavac :app:compileDebugAndroidTestJavaWithJavac
+
+      - name: CodeQL を用意する
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # --rerun は、直前に書いたタスクだけをやり直す。Capacitor 本体はコンパイル済みなので動かない
+      - name: 自分の Java をコンパイルする（CodeQL が見ている）
+        if: ${{ matrix.build-mode == 'manual' }}
+        working-directory: android
+        run: >-
+          bash ./gradlew --no-daemon --no-build-cache
+          :app:compileDebugJavaWithJavac --rerun
+          :app:compileDebugUnitTestJavaWithJavac --rerun
+          :app:compileDebugAndroidTestJavaWithJavac --rerun
+
+      - name: 解析して結果を送る
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"

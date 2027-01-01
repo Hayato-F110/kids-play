@@ -97,4 +97,4 @@ docker run --rm -v "${PWD}:/work" -w /work/practice/tlv/rust rust:1 cargo test
 
 終わったら、取得したイメージを消す：`docker rmi ubuntu:24.04 rust:1`
 
-CodeQL は、GitHub の Settings → Advanced Security → CodeQL analysis の Edit で、言語に C/C++ と Rust を足すと、PR と main への push のたびに動く。
+CodeQL は、`.github/workflows/codeql.yml` で、PR と main への push のたびに動く（2027-01-01 に、GitHub の既定の設定から切り替えた。言語を足すときは `matrix` に書く）。
