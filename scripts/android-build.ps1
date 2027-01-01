@@ -4,8 +4,8 @@
 #   .\scripts\android-build.ps1            # frontend/ をコピーして、ビルドする
 #   .\scripts\android-build.ps1 -Install   # ビルドして、実機に入れる
 #
-# なぜスクリプトにするか：Capacitor 8 が指定する Gradle 8.14 は、Java 25 以降では動かない。
-# システムの Java や Android Studio 同梱の Java（25 以降）ではなく、Java 21 を、このビルドのときだけ指定する。
+# なぜスクリプトにするか：Capacitor 9 のコードは Java 21 向けなので、システムの Java（27）ではなく、
+# Java 21 を、このビルドのときだけ指定する。cap は Node.js 24 以上が必要。
 param(
   [switch]$Install
 )

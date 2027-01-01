@@ -40,7 +40,7 @@
 
     <!--
         権限は、マイクの2つだけ（えほんの録音のため。KIDS-32）。
-        Capacitor 8.5.3 の BridgeWebChromeClient.onPermissionRequest は、WebView がマイクを求めたとき、
+        Capacitor（8.5.3 と 9.2.0 で確認）の BridgeWebChromeClient.onPermissionRequest は、WebView がマイクを求めたとき、
         RECORD_AUDIO と MODIFY_AUDIO_SETTINGS の両方を求める。どちらかがないと、録音は拒否になる。
         許可の画面が出るのは、録音ボタンを押したときだけ（アプリの起動時には求めない）。
     -->
