@@ -4,8 +4,8 @@
 #   .\scripts\android-build.ps1            # frontend/ をコピーして、ビルドする
 #   .\scripts\android-build.ps1 -Install   # ビルドして、実機に入れる
 #
-# なぜスクリプトにするか：Capacitor 9 のコードは Java 21 向けなので、システムの Java（27）ではなく、
-# Java 21 を、このビルドのときだけ指定する。cap は Node.js 24 以上が必要。
+# なぜスクリプトにするか：システムの Java（27）ではなく、Android Studio 同梱の Java（JBR）を、
+# このビルドのときだけ指定するため。cap は Node.js 24 以上が必要。
 param(
   [switch]$Install
 )
@@ -13,14 +13,12 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 
-# Java 21 は、ユーザーフォルダの .jdks に置く（リポジトリの外）。版が上がっても動くように、jdk-21 で始まるフォルダを探す
-$jdk = Get-ChildItem "$env:USERPROFILE\.jdks" -Directory -Filter "jdk-21*" -ErrorAction SilentlyContinue |
-  Sort-Object Name -Descending |
-  Select-Object -First 1
-if (-not $jdk) {
-  throw "Java 21 が見つかりません。$env:USERPROFILE\.jdks に、Eclipse Temurin 21 の zip を展開してください。"
+# Android Studio と一緒に更新されるので、版は指定しない
+$jbr = Join-Path $env:ProgramFiles "Android\Android Studio\jbr"
+if (-not (Test-Path "$jbr\bin\javac.exe")) {
+  throw "Android Studio 同梱の Java が見つかりません: $jbr"
 }
-$env:JAVA_HOME = $jdk.FullName
+$env:JAVA_HOME = $jbr
 if (-not $env:ANDROID_HOME) {
   $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 }
